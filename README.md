@@ -7,19 +7,20 @@
   *    /  \     /  \   .   *       _(__.__)_  _   ,--<(  . )>  .    .
       /    \   /    \          *   |       |  )),`   (   .  )     *
    *   `||` ..  `||`   . *.   ... ==========='`   ... '--`-` ... * jb .
- 
+
 ```
 
 # Advent of Code
 
 My Python solutions to [Advent of Code](https://adventofcode.com/) puzzles.
 
-| Year | Days solved | Notes |
-|------|-------------|-------|
-| [2022](2022/) | 1–15 | |
-| [2023](2023/) | 1–17 | Later days split into helper modules (`*_utils.py`) |
-| [2024](2024/) | 1–16 | Puzzle text saved as `puzzle.txt`; many days print colored grid output |
-| [2025](2025/) | 1–11 | 2025 has 12 puzzles in total |
+| Year          | Days solved | Notes                                                                  |
+| ------------- | ----------- | ---------------------------------------------------------------------- |
+| [2022](2022/) | 1–15        |                                                                        |
+| [2023](2023/) | 1–17        | Later days split into helper modules (`*_utils.py`)                    |
+| [2024](2024/) | 1–16        | Puzzle text saved as `puzzle.txt`; many days print colored grid output |
+| [2025](2025/) | 1–11        | 2025 has 12 puzzles in total                                           |
+| [2026](2026/) | 1–?         | 2026 has 12 puzzles in total                                           |
 
 ## Layout
 
@@ -51,12 +52,12 @@ Most scripts pick their input with a `filename = 'input.txt'` line near the top.
 - Python 3 (developed on 3.13)
 - Most days use only the standard library. A few need third-party packages:
 
-| Package | Used in |
-|---------|---------|
-| `numpy` | 2023 days 7, 11, 13, 14 |
+| Package      | Used in                                                                      |
+| ------------ | ---------------------------------------------------------------------------- |
+| `numpy`      | 2023 days 7, 11, 13, 14                                                      |
 | `matplotlib` | 2025 day 9 (plots the shape, see [AoC2025day9.png](2025/09/AoC2025day9.png)) |
-| `shapely` | 2025 day 9 |
-| `pulp` | 2025 day 10 (integer linear programming) |
+| `shapely`    | 2025 day 9                                                                   |
+| `pulp`       | 2025 day 10 (integer linear programming)                                     |
 
 Set up a virtual environment:
 
