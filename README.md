@@ -19,8 +19,8 @@ My Python solutions to [Advent of Code](https://adventofcode.com/) puzzles.
 | [2022](2022/) | 1–15        |                                                                        |
 | [2023](2023/) | 1–17        | Later days split into helper modules (`*_utils.py`)                    |
 | [2024](2024/) | 1–16        | Puzzle text saved as `puzzle.txt`; many days print colored grid output |
-| [2025](2025/) | 1–11        | 2025 has 12 puzzles in total                                           |
-| [2026](2026/) | 1–?         | 2026 has 12 puzzles in total                                           |
+| [2025](2025/) | 1–11        | 2025 has my 11 out of 12 puzzles                                       |
+| [2026](2026/) | 1–?         | 2026 will have 12 puzzles                                              |
 
 ## Layout
 
