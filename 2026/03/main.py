@@ -33,7 +33,6 @@ def part2(data):
         row_trees = [(i, x) for x, c in enumerate(data[i]) if c == TREE]
         trees += row_trees
 
-    
     for a, b in combinations(trees, 2):
         (x1, y1), (x2, y2) = a, b
         dx = x2 - x1
@@ -47,7 +46,6 @@ def part2(data):
 
     # Each square is counted twice, so divide by 2
     return result // 2
-
 
 with open(filename, 'r') as f:
     part1result = 0
