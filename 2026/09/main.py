@@ -76,6 +76,7 @@ def get_piece(grid, position):
     return result
 
 def fill_grid(grid, pieces_to_check=None):
+    added_pieces = set()
     if pieces_to_check is None:
         # we put every damaged piece into the set to recheck in the start if we don't specify which pieces to check
         pieces_to_check = {(x, y) for y in range(len(grid)) for x in range(len(grid[y])) if grid[y][x] == '.'}
@@ -85,10 +86,12 @@ def fill_grid(grid, pieces_to_check=None):
         if is_inside(grid, (x, y)) and grid[y][x] == '.':
             grid[y][x] = get_piece(grid, (x, y))
             if grid[y][x] != '.':
+                added_pieces.add((x, y))
                 pieces_to_check.add((x - 1, y))
                 pieces_to_check.add((x + 1, y))
                 pieces_to_check.add((x, y - 1))
                 pieces_to_check.add((x, y + 1))
+    return added_pieces
 
 PRINT_TIMES = {'|': 2, '-': 3, 'F': 5, '7': 7, 'L': 11, 'J': 13}
 
@@ -184,14 +187,27 @@ def get_circuit_length(grid, start, visited=None):
         if position == start:
             return length
 
+def get_full_circuit_length(grid):
+    # the final circuit goes through every tile that is not an obstruction
+    return sum(c != '#' for row in grid for c in row)
+
 def is_full_circuit(grid):
     # success: one circuit going through every piece on the board
-    full_circuit_length = sum(c != '#' for row in grid for c in row)
     start = next((x, y) for y, row in enumerate(grid) for x, c in enumerate(row) if c in SIDES)
-    return get_circuit_length(grid, start) == full_circuit_length
+    return get_circuit_length(grid, start) == get_full_circuit_length(grid)
 
 def copy_grid(grid):
     return [row[:] for row in grid]
+
+def check_pieces_for_small_circuits(grid, added_pieces):
+    full_circuit_length = get_full_circuit_length(grid)
+    visited = set()
+    for added_piece in added_pieces:
+        if added_piece not in visited:
+            circuit_length = get_circuit_length(grid, added_piece, visited)
+            if circuit_length is not None and circuit_length < full_circuit_length:
+                return False
+    return True
 
 def solve(grid, possibilities):
     if (not possibilities):
@@ -202,13 +218,6 @@ def solve(grid, possibilities):
     # if there is any . position with no possible pieces, it's a dead end - return False - not succes :(
     if any(len(p) == 0 for p in possibilities.values()):
         return False
-    # check for any small circuits that cannot be completed - if found, return False - not succes :(
-    visited = set()
-    for y, row in enumerate(grid):
-        for x, c in enumerate(row):
-            if c in SIDES and (x, y) not in visited:
-                if get_circuit_length(grid, (x, y), visited) is not None:
-                    return False
 
     # choose new position with the fewest possible pieces to guess
     piece_to_guess = min(possibilities, key=lambda k: len(possibilities[k]))
@@ -219,10 +228,13 @@ def solve(grid, possibilities):
     for possible_piece in possible_pieces:
         new_grid = copy_grid(grid)
         new_grid[y][x] = possible_piece
-        fill_grid(new_grid, pieces_to_check={(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)})
+        added_pieces = fill_grid(new_grid, pieces_to_check={(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)})
 
-        new_possibilities = get_possibilities(new_grid)
-        result = solve(new_grid, new_possibilities)
+        # check for any small circuits that cannot be completed in the newly added pieces
+        if not check_pieces_for_small_circuits(new_grid, added_pieces | {(x, y)}):
+            continue
+
+        result = solve(new_grid, get_possibilities(new_grid))
         if result:
             return result
 
