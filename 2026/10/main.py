@@ -47,7 +47,7 @@ def get_neighbors(grid, node):
     return neighbors
 
 def bfs(grid, start):
-    visited = set({start})
+    visited = {start}
     queue = deque([(start, 0)])
 
     while queue:
