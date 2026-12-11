@@ -122,6 +122,13 @@ def is_goal_state(state, goal):
     return all(pos in goal for pos in state)
 
 def a_star(grid, robots, shelters):
+    # A* search to find minimal moves for all robots to reach shelters
+    # We have a joint state of all robots
+    # And we have distance prediction map for each shelter 
+    # The priority queue will store tuples of (priority, moves, state)
+    # where priority = moves to get to current state + predicted distance to goal
+    # The heuristic used is the maximum of the minimum distances from each robot to any shelter
+    
     start = tuple(robots)
     goal = set(shelters)
     minimal_costs = {start: 0}
