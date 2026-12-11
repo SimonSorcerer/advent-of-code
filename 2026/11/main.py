@@ -83,6 +83,8 @@ def apply_operation(intervals, sign, value):
     return new_intervals
 
 def part2(instructions, end_val):
+    # check test2.txt for small example of expected behavior for algo
+    # this is how I got to understand how to get to the result
     intervals=[(-math.inf, math.inf, 1)]
 
     for sign, value, condition in instructions:

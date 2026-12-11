@@ -1,26 +1,38 @@
-acc = acc + 2 if acc < 4
+acc = 0 - acc if acc < 4 
 acc = 8 - acc
 acc = 4 - acc if acc > 4
 acc = acc + 3
 
-(-inf, inf)
+
+(-inf, inf)x1
+# x1 means each value in the interval is reached from exactly one starting value
 # split < 4
 (-inf, 3)x1 | (4, inf)x1 
-# x + 2 (if x < 4)
-(-inf, 5)x1, (4, inf)x1
-# consolidate
-(-inf, 3)x1, (4, 5)x2, (6, inf)x1
-# 8 - x (flips)
-(5, inf)x1, (3, 4)x2, (-inf, 2)x1
-# split > 4
-(-inf, 2)x1, (3, 4)x2, (5, inf)x1
-# 4 - X (if x > 4)
-(-inf, 2)x1, (3, 4)x2, (-inf, -1)x1
-# consolidate
-(-inf, -1)x2, (0, 2)x1, (3, 4)x2
-# x + 3
-(-inf, 2)x2, (3, 5)x1, (6, 7)x2
 
-if target value is 4:
-# results (intervals containing 4):
-(3, 5)x1 = x1 = 1 (1 value produces 4)
+# 0 - acc (if x < 4)
+(-3, inf)x1, (4, inf)x1
+
+# consolidate
+(-3, 3)x1, (4, inf)x2
+
+# 8 - x (flips)
+(5, 11)x1, (-inf, 4)x2
+
+# split > 4
+(-inf, 4)x2, (5, 11)x1
+
+# 4 - X (if x > 4)
+(-inf, 4)x2, (-7, -1)x1
+
+# consolidate
+(-inf, -8)x2, (-7, -1)x3, (0, 4)x2
+
+# x + 3
+(-inf, -5)x2, (-4, 2)x3, (3, 7)x2
+
+if target value is 1:
+# results (intervals containing 1):
+(-4, 2)x3 = x3 = 3 
+# each value from -4 to 2 (including our target 1)
+# is produced by 3 different starting values
+# in this case it's -10, -2, 10
