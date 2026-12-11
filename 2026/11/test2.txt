@@ -1,0 +1,26 @@
+acc = acc + 2 if acc < 4
+acc = 8 - acc
+acc = 4 - acc if acc > 4
+acc = acc + 3
+
+(-inf, inf)
+# split < 4
+(-inf, 3)x1 | (4, inf)x1 
+# x + 2 (if x < 4)
+(-inf, 5)x1, (4, inf)x1
+# consolidate
+(-inf, 3)x1, (4, 5)x2, (6, inf)x1
+# 8 - x (flips)
+(5, inf)x1, (3, 4)x2, (-inf, 2)x1
+# split > 4
+(-inf, 2)x1, (3, 4)x2, (5, inf)x1
+# 4 - X (if x > 4)
+(-inf, 2)x1, (3, 4)x2, (-inf, -1)x1
+# consolidate
+(-inf, -1)x2, (0, 2)x1, (3, 4)x2
+# x + 3
+(-inf, 2)x2, (3, 5)x1, (6, 7)x2
+
+if target value is 4:
+# results (intervals containing 4):
+(3, 5)x1 = x1 = 1 (1 value produces 4)

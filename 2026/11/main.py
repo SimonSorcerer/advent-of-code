@@ -1,8 +1,9 @@
+from collections import defaultdict
 import re
 import math
 import time
 
-filename = 'test.txt'
+filename = 'input.txt'
 
 LINE_PATTERN = re.compile(r'acc = (?:acc|([-]?\d+)) ([\+\-]) (?:acc|([-]?\d+))(?: if acc ([><]) ([-]?\d+))?$')
 
@@ -27,6 +28,77 @@ def part1(instructions, start_val):
             acc = sign * acc + value
     return acc
 
+# -------------------- PART 2 --------------------
+
+# each condition splits intervals into more intervals based on condition break point
+def split_intervals(intervals, condition):
+    applicable = [] # intervals where the condition applies
+    non_applicable = []
+
+    for low, high, count in intervals:
+        pivot = condition[1]
+        if pivot >= low and pivot <= high:
+            if condition[0] == '>' and pivot < high:
+                non_applicable.append((low, pivot, count))
+                applicable.append((pivot + 1, high, count))
+            elif condition[0] == '<' and pivot > low:
+                applicable.append((low, pivot - 1, count))
+                non_applicable.append((pivot, high, count))
+            else:
+                non_applicable.append((low, high, count))
+        else:
+            if condition[0] == '>' and pivot < low:
+                applicable.append((low, high, count))
+            elif condition[0] == '<' and pivot > high:
+                applicable.append((low, high, count))
+            else:
+                non_applicable.append((low, high, count))
+    return applicable, non_applicable
+
+def consolidate_intervals(intervals):
+    events = defaultdict(int)
+
+    # sweeping intervals to consolidate overlapping ones
+    for low, high, count in intervals:
+        events[low] += count        
+        events[high + 1] -= count 
+    
+    consolidated = []
+    active_count = 0
+    last_low = None
+    for low in sorted(events):
+        if last_low is not None and active_count > 0:
+            consolidated.append((last_low, low - 1, active_count))
+        active_count += events[low]
+        last_low = low
+    return consolidated
+
+def apply_operation(intervals, sign, value):
+    new_intervals = []
+    for low, high, count in intervals:
+        if sign == 1:
+            new_intervals.append((low + value, high + value, count))
+        else:
+            new_intervals.append((sign * high + value, sign * low + value, count))
+    return new_intervals
+
+def part2(instructions, end_val):
+    intervals=[(-math.inf, math.inf, 1)]
+
+    for sign, value, condition in instructions:
+        if condition is not None:
+            applicable, non_applicable = split_intervals(intervals, condition)
+            new_intervals = apply_operation(applicable, sign, value)
+            intervals = consolidate_intervals(new_intervals + non_applicable)
+        else:
+            intervals = apply_operation(intervals, sign, value)
+            intervals = consolidate_intervals(intervals)
+
+    for low, high, count in intervals:
+        if low <= end_val <= high:
+            return count
+    return 0
+
 with open(filename, 'r') as f:
     part1result = 0
     part2result = 0
@@ -42,5 +114,6 @@ with open(filename, 'r') as f:
     print('Part 1:', part1result, '(time: %.3fs)' % (endT - startT))
 
     startT = time.time()
+    part2result = part2(instructions, 2026)
     endT = time.time()
     print('Part 2:', part2result, '(time: %.3fs)' % (endT - startT))
